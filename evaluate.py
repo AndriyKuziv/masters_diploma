@@ -1,4 +1,3 @@
-"""Diagnostics: learning curves, confusion matrix, per-class F1, top-k accuracy."""
 import argparse
 import json
 from pathlib import Path

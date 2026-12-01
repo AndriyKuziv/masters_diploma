@@ -1,4 +1,3 @@
-"""tf.data pipeline for (left crops, right crops, landmarks) sequences."""
 import json
 from pathlib import Path
 
@@ -100,7 +99,6 @@ def _drop(presence, rate=0.05):
 
 
 def make_inputs(left, right, landmarks, frames, crop_size, training=False):
-    """Stored-format clip (uint8 RGB crops [S,c,c,3], landmarks [S,D]) -> model inputs."""
     idx = _temporal_indices(frames, tf.shape(landmarks)[0], training)
     left, right, lm = tf.gather(left, idx), tf.gather(right, idx), tf.gather(landmarks, idx)
     pl, pr = lm[:, L_PRESENT], lm[:, R_PRESENT]

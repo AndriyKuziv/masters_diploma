@@ -1,4 +1,3 @@
-"""Track hands in data/raw/<word>/<clip>.mp4 and write hand-crop + landmark TFRecords."""
 import argparse
 import json
 import math

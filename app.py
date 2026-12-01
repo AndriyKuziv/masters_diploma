@@ -1,4 +1,3 @@
-"""Streamlit UI for live sing language recognition. Run from the project root: streamlit run app.py"""
 import os
 
 os.environ.setdefault("OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS", "0")
@@ -22,8 +21,6 @@ THRESHOLD = 0.6
 
 
 class Engine:
-    """Owns camera, tracker and recognizer on a background thread; the UI only flips flags."""
-
     def __init__(self):
         self.camera_on = False
         self.overlay = "None"

@@ -1,7 +1,3 @@
-"""MediaPipe tracking -> per-frame hand crops and body-normalized landmark features.
-
-The same stateful tracker runs offline (preprocess) and live (realtime) so features match.
-"""
 import os
 
 import cv2

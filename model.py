@@ -1,4 +1,3 @@
-"""R(2+1)D CNN encoder + bidirectional RNN with temporal attention pooling."""
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
@@ -13,8 +12,6 @@ except AttributeError:  # TF < 2.13
 
 @register(package="als")
 class TemporalDifference(layers.Layer):
-    """[B,T,D] -> [B,T,2D]: features plus their frame-to-frame velocity."""
-
     def call(self, x):
         vel = tf.concat([tf.zeros_like(x[:, :1]), x[:, 1:] - x[:, :-1]], axis=1)
         return tf.concat([x, vel], axis=-1)
@@ -25,8 +22,6 @@ class TemporalDifference(layers.Layer):
 
 @register(package="asl")
 class Conv2Plus1D(layers.Layer):
-    """3D convolution factorized into a spatial then a temporal convolution."""
-
     def __init__(self, filters, kernel_size=(3, 3, 3), strides=(1, 1, 1), **kwargs):
         super().__init__(**kwargs)
         self.filters = filters
@@ -151,7 +146,6 @@ def _tiny2d_block(filters):
 
 
 def _tiny2d_encoder(x, width):
-    """Per-frame 2D CNN, weights shared across time; no 3D/temporal convs at all."""
     frame_net = keras.Sequential([
         _tiny2d_block(width),           # 112 -> 56
         _tiny2d_block(width * 2),       # 56 -> 28

@@ -1,5 +1,3 @@
-"""Live recognition: MediaPipe tracking every frame, CNN+RNN prediction on a rolling time window."""
-
 import argparse
 import time
 from collections import deque
@@ -14,8 +12,6 @@ from predict import load_bundle, to_model_inputs
 
 
 class SignRecognizer:
-    """Rolling time-window prediction with hand-presence gating and probability smoothing."""
-
     def __init__(self, model, classes, cfg, window=2.0, hop=0.25, smooth=4, min_presence=0.5):
         self.model, self.classes, self.cfg = model, classes, cfg
         self.window, self.hop, self.min_presence = window, hop, min_presence

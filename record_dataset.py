@@ -1,4 +1,3 @@
-"""Record labelled ASL clips from a webcam into data/raw/<word>/."""
 import argparse
 import time
 from contextlib import nullcontext

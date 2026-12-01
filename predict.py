@@ -1,4 +1,3 @@
-"""Classify a recorded video with the hand-crop + landmark model."""
 import argparse
 import json
 from pathlib import Path

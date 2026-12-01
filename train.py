@@ -1,4 +1,3 @@
-"""Train the CNN+RNN ASL word classifier and export all training diagnostics"""
 import argparse
 import json
 import math
@@ -128,7 +127,7 @@ def main():
                    indent=2))
 
     try:
-        model.export(str(run_dir / "model" / "saved_model"))    # Keras 3
+        model.export(str(run_dir / "model" / "saved_model"))
     except AttributeError:
         model.save(str(run_dir / "model" / "saved_model"), save_format="tf")
     print(f"Saved model -> {model_path}")
